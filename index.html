@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker — Track Your Daily Spending</title>
+  <meta name="description" content="A simple and beautiful expense tracker app. Track your daily spending and stay in control of your money.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="container" id="app-container">
+
+    <!-- ===== Header ===== -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="wallet-icon"><span class="naira-badge">₦</span></div>
+        <h1>Expense Tracker</h1>
+        <p class="app-subtitle">Track your daily spending. Stay in control of your money.</p>
+      </div>
+      <div class="header-stats">
+        <div class="stat-card">
+          <span class="stat-label">Total Spent</span>
+          <span class="stat-value" id="header-total">₦0.00</span>
+          <div class="stat-row">
+            <span class="stat-label">Total Expenses</span>
+            <span class="stat-count-badge" id="header-count">0</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== Add New Expense ===== -->
+    <section class="input-section" id="input-section">
+      <div class="section-title">
+        <span class="section-icon add-icon">➕</span>
+        <h2>Add New Expense</h2>
+      </div>
+      <div class="input-row">
+        <div class="input-group">
+          <label for="expense-name">Expense Name</label>
+          <div class="input-wrap">
+            <span class="input-icon">🏷️</span>
+            <input type="text" id="expense-name" placeholder="e.g. Groceries, Transport, Airtime" autofocus>
+          </div>
+        </div>
+        <div class="input-group">
+          <label for="expense-amount">Amount (₦)</label>
+          <div class="input-wrap">
+            <span class="input-icon naira-icon">₦</span>
+            <input type="text" id="expense-amount" placeholder="e.g. 5000">
+          </div>
+        </div>
+        <button id="add-btn">Add Expense <span class="btn-plus">+</span></button>
+      </div>
+    </section>
+
+    <!-- ===== Expense List ===== -->
+    <section class="list-section" id="list-section">
+      <div class="section-header">
+        <div class="section-title">
+          <span class="section-icon list-icon">📋</span>
+          <h2>Your Expenses</h2>
+        </div>
+        <span id="expense-count" class="count-badge">0 expenses</span>
+      </div>
+      <div id="expense-list">
+        <p class="empty-msg">No expenses added yet. Start tracking!</p>
+      </div>
+    </section>
+
+    <!-- ===== Summary Footer ===== -->
+    <section class="summary-section" id="summary-section">
+      <div class="summary-left">
+        <span class="summary-piggy">🐷</span>
+        <div class="summary-text">
+          <span class="summary-title">Summary</span>
+          <span class="summary-desc" id="summary-desc">You have added <strong>0</strong> expenses.<br>Keep tracking and save more!</span>
+        </div>
+      </div>
+      <div class="summary-right">
+        <span class="summary-label">Total Spent</span>
+        <span class="summary-total" id="total-amount">₦0.00</span>
+      </div>
+    </section>
+
+    <!-- ===== History Button ===== -->
+    <div class="history-btn-wrap">
+      <button id="history-btn">📊 View History</button>
+    </div>
+
+  </main>
+
+  <!-- ===== History Modal ===== -->
+  <div class="modal-overlay" id="history-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>📊 Expense History</h2>
+        <button class="modal-close" id="modal-close" title="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- Populated by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
