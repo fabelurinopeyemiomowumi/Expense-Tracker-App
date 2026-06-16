@@ -65,7 +65,10 @@
           <span class="section-icon list-icon">📋</span>
           <h2>Your Expenses</h2>
         </div>
-        <span id="expense-count" class="count-badge">0 expenses</span>
+        <div class="count-badges">
+          <span id="expense-count" class="count-badge">0 expenses</span>
+          <span id="completed-count" class="count-badge completed-badge">0 completed</span>
+        </div>
       </div>
       <div id="expense-list">
         <p class="empty-msg">No expenses added yet. Start tracking!</p>
@@ -87,9 +90,10 @@
       </div>
     </section>
 
-    <!-- ===== History Button ===== -->
-    <div class="history-btn-wrap">
+    <!-- ===== Action Buttons ===== -->
+    <div class="action-btn-row">
       <button id="history-btn">📊 View History</button>
+      <button id="share-btn">📤 Share</button>
     </div>
 
   </main>

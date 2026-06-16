@@ -77,6 +77,7 @@ const headerTotal = document.getElementById('header-total');
 const headerCount = document.getElementById('header-count');
 const expenseCount = document.getElementById('expense-count');
 const summaryDesc = document.getElementById('summary-desc');
+const completedCount = document.getElementById('completed-count');
 const historyBtn = document.getElementById('history-btn');
 const historyModal = document.getElementById('history-modal');
 const modalClose = document.getElementById('modal-close');
@@ -100,7 +101,8 @@ function addExpense() {
     id: Date.now(),
     name: name,
     amount: Number(amount),
-    date: Date.now()
+    date: Date.now(),
+    done: false
   };
   expenses.push(expense);
   saveExpenses();
@@ -134,6 +136,17 @@ function deleteExpense(id) {
   }
 }
 
+// ===== Toggle Done =====
+function toggleDone(id) {
+  const expense = expenses.find(e => e.id === id);
+  if (expense) {
+    expense.done = !expense.done;
+    saveExpenses();
+    renderExpenses();
+    updateSummary();
+  }
+}
+
 // ===== Render Expenses =====
 function renderExpenses() {
   if (expenses.length === 0) {
@@ -145,12 +158,14 @@ function renderExpenses() {
   for (const expense of expenses) {
     const cat = getCategory(expense.name);
     const desc = cat.desc || 'Personal expense';
+    const doneClass = expense.done ? 'expense-done' : '';
     html += `
-      <div class="expense-item" data-id="${expense.id}">
+      <div class="expense-item ${doneClass}" data-id="${expense.id}">
+        <button class="done-toggle${expense.done ? ' is-done' : ''}" data-id="${expense.id}" title="Mark as done">${expense.done ? '✓' : '○'}</button>
         <div class="category-icon ${cat.colorClass}">${cat.icon}</div>
         <div class="expense-info">
           <span class="expense-name">${escapeHtml(expense.name)}</span>
-          <span class="expense-desc">${desc}</span>
+          <span class="expense-desc">${expense.done ? 'Completed' : desc}</span>
         </div>
         <span class="expense-date">${formatDate(expense.date)}</span>
         <span class="expense-amount">${formatCurrency(expense.amount)}</span>
@@ -159,6 +174,13 @@ function renderExpenses() {
     `;
   }
   expenseList.innerHTML = html;
+
+  // Attach done toggle listeners
+  document.querySelectorAll('.done-toggle').forEach(btn => {
+    btn.addEventListener('click', function () {
+      toggleDone(Number(this.dataset.id));
+    });
+  });
 
   // Attach delete listeners
   document.querySelectorAll('.delete-btn').forEach(btn => {
@@ -172,13 +194,17 @@ function renderExpenses() {
 function updateSummary() {
   const total = expenses.reduce((sum, e) => sum + e.amount, 0);
   const count = expenses.length;
+  const doneCount = expenses.filter(e => e.done).length;
   const formatted = formatCurrency(total);
 
   totalAmount.textContent = formatted;
   headerTotal.textContent = formatted;
   headerCount.textContent = count;
   expenseCount.textContent = count + ' expense' + (count !== 1 ? 's' : '');
-  summaryDesc.innerHTML = `You have added <strong>${count}</strong> expense${count !== 1 ? 's' : ''}.<br>Keep tracking and save more!`;
+  if (completedCount) {
+    completedCount.textContent = doneCount + ' completed';
+  }
+  summaryDesc.innerHTML = `You have added <strong>${count}</strong> expense${count !== 1 ? 's' : ''}.<br>Completed: <strong>${doneCount}</strong> of ${count}. Keep tracking and save more!`;
 }
 
 // ===== Shake Animation =====
@@ -355,8 +381,30 @@ expenseAmountInput.addEventListener('keydown', function (e) {
   }
 });
 
+// ===== Share =====
+function shareExpenses() {
+  const count = expenses.length;
+  const total = expenses.reduce((s, e) => s + e.amount, 0);
+  const done = expenses.filter(e => e.done).length;
+  const text = `📊 My Expense Tracker Summary\n\nTotal Expenses: ${count}\nCompleted: ${done}\nTotal Spent: ${formatCurrency(total)}\n\nTrack your own expenses at Expense Tracker!`;
+
+  if (navigator.share) {
+    navigator.share({ title: 'Expense Tracker Summary', text }).catch(() => {});
+  } else {
+    navigator.clipboard.writeText(text).then(() => {
+      shareBtn.textContent = '✅ Copied!';
+      setTimeout(() => { shareBtn.textContent = '📤 Share'; }, 2000);
+    }).catch(() => {
+      shareBtn.textContent = '❌ Failed';
+      setTimeout(() => { shareBtn.textContent = '📤 Share'; }, 2000);
+    });
+  }
+}
+
 // ===== History Modal Listeners =====
 historyBtn.addEventListener('click', openHistory);
+const shareBtn = document.getElementById('share-btn');
+if (shareBtn) shareBtn.addEventListener('click', shareExpenses);
 
 modalClose.addEventListener('click', closeHistory);
 

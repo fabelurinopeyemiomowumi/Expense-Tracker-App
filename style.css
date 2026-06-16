@@ -424,6 +424,63 @@ body {
   }
 }
 
+/* ===== Done Toggle ===== */
+.done-toggle {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--border-light);
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 14px;
+  color: transparent;
+  transition: all 0.2s;
+  padding: 0;
+  line-height: 1;
+}
+
+.done-toggle:hover {
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+}
+
+.done-toggle.is-done {
+  background: var(--accent-green);
+  border-color: var(--accent-green);
+  color: #ffffff;
+}
+
+.done-toggle.is-done:hover {
+  background: var(--accent-green-dark);
+  border-color: var(--accent-green-dark);
+}
+
+.expense-done .expense-name {
+  text-decoration: line-through;
+  color: var(--text-light);
+}
+
+.expense-done .expense-amount {
+  opacity: 0.5;
+}
+
+/* ===== Completed Badge ===== */
+.completed-badge {
+  background: #eef2ff;
+  color: var(--primary);
+  border-color: #c7d2fe;
+}
+
+.count-badges {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
 /* Category Icon */
 .category-icon {
   width: 40px;
@@ -602,17 +659,17 @@ body {
 }
 
 /* =============================================
-   HISTORY BUTTON
+   ACTION BUTTONS
    ============================================= */
-.history-btn-wrap {
+.action-btn-row {
   padding: 0 36px 32px;
-  text-align: center;
+  display: flex;
+  gap: 12px;
 }
 
-#history-btn {
-  width: 100%;
+.action-btn-row button {
+  flex: 1;
   padding: 14px 0;
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
   color: #ffffff;
   font-size: 15px;
   font-weight: 700;
@@ -624,12 +681,24 @@ body {
   letter-spacing: 0.3px;
 }
 
+.action-btn-row button:active {
+  transform: scale(0.98);
+}
+
+#history-btn {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+}
+
 #history-btn:hover {
   box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
 }
 
-#history-btn:active {
-  transform: scale(0.98);
+#share-btn {
+  background: linear-gradient(135deg, #10b981, #34d399);
+}
+
+#share-btn:hover {
+  box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4);
 }
 
 /* =============================================
@@ -892,6 +961,11 @@ body {
     padding: 24px 24px 8px;
   }
 
+  .section-header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
   .summary-section {
     margin: 16px 24px 24px;
     flex-direction: column;
@@ -944,5 +1018,10 @@ body {
 
   .summary-total {
     font-size: 24px;
+  }
+
+  .action-btn-row {
+    padding: 0 24px 28px;
+    flex-direction: column;
   }
 }
